@@ -46,3 +46,6 @@ for i in range(n):
 r2 = 1 - (ss_res/ss_tot)
 print("R2 Score")
 print(r2)
+
+The simple linear regression model gives average accuracy
+depending on the R2 score value.
