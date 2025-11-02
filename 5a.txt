@@ -1,0 +1,39 @@
+import numpy as np
+
+def perceptron(x, w, b):
+    model = np.dot(x, w) + b
+    print(f"Model: {model}")
+    logit = 1 / (1 + np.exp(-model))  # Sigmoid
+    print(f"Type: {logit}")
+    return np.round(logit)
+
+def compute(name, weights, bias, data):
+    w = np.array([weights[f"w{i}"] for i in range(3)])c
+    y = np.array([perceptron(x, w, bias) for x in data])
+    print(f"\nLogic Type: {name}")
+    return name, y
+
+def show(data, name, y):
+    print(f"\nLogic Function: {name}")
+    print("X0\tX1\tX2\tY")
+    for x, o in zip(data, y):
+        print(*x, int(o), sep="\t")
+
+def main():
+    logic = {
+        'logic_and': {'w0': -0.1, 'w1': 0.2, 'w2': 0.2},
+        'logic_nand': {'w0': 0.6, 'w1': -0.8, 'w2': -0.8},
+        'bias': {'logic_and': -0.2, 'logic_nand': 0.3}
+    }
+
+    data = np.array([[1,0,0],[1,0,1],[1,1,0],[1,1,1]])
+
+    for name in ['logic_and', 'logic_nand']:
+        gate = compute(name, logic[name], logic['bias'][name], data)
+        show(data, *gate)
+
+if __name__ == "__main__":
+    main()
+
+: Sigmoid or logistic function used to display the working of AND
+and NAND logic functions.

@@ -1,0 +1,53 @@
+import pandas as pd
+from keras.datasets import mnist
+from keras.models import Sequential
+from keras.layers import Dense
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+
+
+df = pd.read_csv('pima-indians-diabetes.csv')
+X, y = df.iloc[:, :8], df.iloc[:, 8]
+
+
+train_x, test_x, train_y, test_y = train_test_split(x, y, test_size=0.33, random_state=0)
+
+model = Sequential([
+    Dense(8, activation='relu', input_shape=(8,)),   
+    Dense(1, activation='sigmoid')                  
+])
+
+
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+history = model.fit(trian_x, trian_y, epochs=20, batch_size=100, validation_data=(test_x, test_y), verbose=1)
+
+
+train_acc = model.evaluate(train_x, train_y, verbose=0)[1]*100
+test_acc = model.evaluate(test_x, test_y, verbose=0)[1]*100
+
+
+print(f"\nTraining Accuracy: {train_acc:.2f}% | Testing Accuracy: {test_acc:.2f}%")
+print("\nPredictions (first 10):\n", model.predict(test_x[:10]))
+
+plt.plot(history.history['accuracy'], label='Train Accuracy')
+plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+plt.title('Model Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+plt.legend()
+plt.show()
+
+
+plt.plot(history.history['loss'], label='Train Loss')
+plt.plot(history.history['val_loss'], label='Validation Loss')
+plt.title('Model Loss')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.legend()
+plt.show()
+
+
+Using Keras and Tensor flow framework loaded the
+Pima_indians_diabetes dataset and designed a two-layer neural network with
+one hidden layer and one output layer and generated predictions for 10
+samples

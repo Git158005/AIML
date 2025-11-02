@@ -1,0 +1,27 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_excel('ch1ex1.xlsx')
+points = df.values
+
+from sklearn.cluster import KMeans
+model = KMeans(n_clusters=3)
+model.fit(points)
+labels = model.predict(points)
+
+xs = points[:,0]
+ys = points[:,1]
+
+plt.scatter(xs, ys, c=labels)
+plt.show()
+
+centroids = model.cluster_centers_
+centroids_x = centroids[:,0]
+centroids_y = centroids[:,1]
+
+plt.scatter(xs, ys, c=labels)
+plt.scatter(centroids_x, centroids_y, marker='P', s=200)
+plt.show()
+The k-means clustering technique is applied to ch1ex1 dataset to
+form clusters depending on the number of clusters as input. Then the centroid of
+the clustering is shown using the cross mark.
